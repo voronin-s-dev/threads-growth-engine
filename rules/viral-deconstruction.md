@@ -25,13 +25,15 @@
 
 ---
 
-## 3. Four Analysis Layers
+## 3. Five Analysis Layers (Comment-First Order)
 
-The agent deconstructs every target post into four layers:
-1. **Hook Syntax:** The opening sentence pattern (contrast, counter-intuitive fact, or recognized scene).
-2. **Psychological Tension:** The emotional or cognitive friction that keeps the user reading.
-3. **Core Argument Engine:** How the author transitions from problem to mechanism to resolution.
-4. **Discussion Trigger:** The specific phrasing that forces comments or debate.
+When delivering analysis alongside comments, the agent outputs 1-click comments **FIRST** before the deep breakdown.
+The agent deconstructs every target post into five layers:
+1. **Metrics & Conversion Profile:** Views, likes, bookmarks, reposts, and comments ratio.
+2. **Linguistic & Syntax Analysis:** Curator vs teacher tone, sentence rhythm, and sensory metaphors.
+3. **Engagement Action Map:** Why readers like, bookmark, repost, comment, or scroll silently.
+4. **Conceptual Blind Spot:** The overlooked gap or paradox for an expert entry point.
+5. **Hook & Trigger Syntax:** The opening formula and closing discussion trigger.
 
 ---
 

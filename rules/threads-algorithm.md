@@ -35,9 +35,16 @@
 
 ---
 
-## 4. Algorithmic Ranking Signals
+## 4. Algorithmic Ranking Signals and Content Mix
 
 1. The algorithm prioritizes posts with high comment velocity.
 2. The algorithm values replies and reposts over passive likes.
-3. The author sparks conversation through authentic tension or counter-intuitive observations.
-4. The author avoids synthetic engagement bait like generic surveys.
+3. Post 1 must include the primary thematic SEO keyword in the first two lines.
+4. Post 1 must never reveal the explanation, diagnosis, or mechanism before Post 2.
+5. The author balances weekly content across three follow triggers:
+   - Recognition (55% to 60%): Relatable everyday tensions.
+   - Practical Optics (25% to 30%): Actionable frameworks and insights.
+   - First-Person Settled Lifestyle (10% to 15%): Authentic personal POV.
+6. The author expands top-performing short posts into full 2 to 5 post anchor threads.
+7. The author avoids synthetic engagement bait like generic surveys.
+8. The author avoids Meta SSI 18+ crisis-filter trigger idioms (e.g., distress or self-harm metaphors).

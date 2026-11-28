@@ -48,12 +48,12 @@ When the user provides a screenshot, pasted text, or link of a Threads post, the
 
 ### Step 2: Routing Decision
 * **Route A — Fresh Viral Post (NO to all three checks):**
-  1. The agent immediately executes **Protocol 4 (1-Click Reactive Commenting)** and delivers comment options first.
+  1. The agent immediately executes **Protocol 4 (1-Click Reactive Commenting)** and delivers comment options first (Comment-First order).
   2. The agent automatically executes **Protocol 3 (Viral Post Reverse-Engineering)** on the same post.
   3. The agent runs **Protocol 6 (Dual-Phase Quality Gate)** on any adapted draft before presenting it.
 * **Route B — Ongoing Dialogue or Continuation (YES to any check):**
   1. The agent skips **Protocol 3 (Viral Post Reverse-Engineering)** completely.
-  2. The agent generates contextual continuation replies via **Protocol 4** only.
+  2. The agent generates short, crisp continuation replies (1 to 3 sentences, 100 to 220 characters) via **Protocol 4** only.
 
 ---
 
@@ -63,10 +63,10 @@ The agent deconstructs fresh external viral posts (from screenshots, text, or li
 
 ### Workflow:
 1. The agent reads the viral post from the screenshot, text, or link.
-2. The agent isolates the first sentence and extracts the structural hook formula.
-3. The agent identifies the psychological tension driving audience engagement.
-4. The agent extracts the comment trigger located in the closing lines.
-5. The agent transposes the structural formula into the user's specific niche from `THREADS_PROFILE.md`.
+2. The agent extracts the metrics/conversion profile and linguistic syntax (curator vs teacher tone, rhythm).
+3. The agent maps the **Engagement Action Map** (why readers like, bookmark, repost, comment, or stay silent).
+4. The agent identifies the **Conceptual Blind Spot** for an expert entry point.
+5. The agent isolates the hook formula and transposes it into the user's niche from `THREADS_PROFILE.md`.
 6. The agent appends the raw post and transposed formula to `FEW_SHOT_STYLE_BANK.md`.
 7. The agent runs the adapted draft through **Protocol 6 (Dual-Phase Quality Gate)** before delivery.
 
@@ -79,15 +79,16 @@ The agent generates rapid reply comments for incoming viral threads.
 ### Speed and Execution Rules:
 1. The agent delivers comments immediately to preserve the viral reaction window.
 2. The agent never runs multi-turn critique subagents on comments.
-3. Every comment must stay strictly under 500 characters.
-4. The agent verifies length using `len(text) <= 500` before output.
-5. The agent delivers three to four distinct comment options in isolated code blocks:
+3. Every comment must stay strictly under 500 characters (100 to 220 characters for Route B dialogues).
+4. The agent avoids em-dashes (`—`) and defaults to polite formal addressing unless the user initiated informal tone.
+5. The agent verifies length using `len(text) <= 500` before output.
+6. The agent delivers three to four distinct comment options in isolated code blocks:
    - **Option 1: Contrarian Frame.** Questions the core premise with a respectful alternative view.
    - **Option 2: Hidden Nuance.** Adds a non-obvious practical detail or edge case.
    - **Option 3: Grounded Experience.** Shares a compact, relatable personal scene.
-   - **Option 4: Witty Mirror.** Reflects the paradox with dry relatable humor.
-6. The agent marks one option as `(Recommended)`.
-7. **Mandatory Inline Micro-Judge:** The agent prints a one-line check below every option:
+   - **Option 4: Witty Mirror.** Reflects the paradox with dry relatable humor or an objective systems metaphor.
+7. The agent marks one option as `(Recommended)`.
+8. **Mandatory Inline Micro-Judge:** The agent prints a one-line check below every option:
    - Format: `[Chars: N/500 | Thumb-Stop: X/10 | Tone: Peer / Zero Flattery]`
 
 ---
@@ -95,13 +96,14 @@ The agent generates rapid reply comments for incoming viral threads.
 ## 5. Protocol 5: High-Retention Anchor Thread Writing
 
 The agent crafts standalone posts and five-post anchor threads following the proven viral architecture.
+Every draft must cite a structural template from `FEW_SHOT_STYLE_BANK.md`.
 
 ### Thread Structure:
-1. **Post 1 (Hook and Scene):**
-   - Contains the core keyword in the first two lines.
-   - Grounds the problem in a recognizable physical scene or dialogue.
-   - States an acute paradox without revealing the solution.
-   - Ends with an open tension requiring reader to expand the thread.
+1. **Post 1 (Hook and Scene — Open Hook Boundary):**
+   - Contains the primary thematic SEO keyword in the first two lines.
+   - Keeps opening block under 220 characters with an "I" confession, "You" challenge, or physical scene.
+   - States an acute paradox or hidden cost.
+   - **Strict Rule:** Never reveals the explanation, diagnosis, or mechanism in Post 1.
 2. **Post 2 (Hidden Mechanism):**
    - Explains the underlying psychological, technical, or systemic cause.
    - Eliminates generic motivational slogans.
@@ -110,7 +112,7 @@ The agent crafts standalone posts and five-post anchor threads following the pro
    - Uses bullet points only for executable steps.
 4. **Post 5 (Resolution and Discussion Trigger):**
    - Delivers a memorable synthesis insight.
-   - Includes an open discussion question that provokes debate or shared experience.
+   - Closes with an open dilemma or side-choice debate trigger (never an indisputable sealed thesis).
    - Integrates the subtle profile CTA defined in `THREADS_PROFILE.md`.
 
 ### Formatting Constraints:

@@ -41,6 +41,10 @@ BANNED_PATTERNS = [
     (r"agree\?\s*(?:let me know|share|tell me) in (?:the )?comments", "Synthetic engagement bait ('Agree? Share in comments')"),
     (r"сохраня(?:й|йте),? чтоб(?:ы)? не потерять", "Инфобизнесовое клише ('Сохраняй чтобы не потерять')"),
     (r"save this (?:post )?so you don'?t lose it", "Engagement cliché ('Save this so you don't lose it')"),
+    # Meta auto-moderation (SSI 18+ safety filter) triggers
+    (r"разрушительн[а-я]*\s+сделк[а-я]*", "Триггер авто-модерации Meta (SSI 18+): 'разрушительная сделка'. Замените на нейтральное выражение."),
+    (r"тело\s+кричит\s+от", "Триггер авто-модерации Meta (SSI 18+): 'тело кричит от...'. Замените на нейтральное описание."),
+    (r"(?:не\s+)?сойти\s+с\s+ума\s+от", "Триггер авто-модерации Meta (SSI 18+): 'сойти с ума от...'. Замените на 'снизить перегруз'."),
 ]
 
 
@@ -131,6 +135,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Lint Threads posts for length and anti-slop rules.")
     parser.add_argument("path", nargs="?", help="Path to markdown or text file to lint.")
     parser.add_argument("--text", type=str, help="Direct text string to lint.")
+    parser.add_argument("--comment", action="store_true", help="Enforce strict comment rules (no em-dashes).")
     args = parser.parse_args()
 
     if args.text:
@@ -148,6 +153,8 @@ def main() -> int:
         return 1
 
     errors = lint_content(content)
+    if args.comment and "—" in content:
+        errors.append("[Comment] Обнаружено длинное тире ('—'). Замените на запятую, точку или дефис для живой мобильной речи.")
 
     if errors:
         print(f"\n❌ Ошибки линтера в '{source_name}':")
